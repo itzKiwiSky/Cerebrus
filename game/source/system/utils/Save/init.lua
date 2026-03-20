@@ -1,18 +1,18 @@
-NeuronPath = ...
+local IrisPath = ...
 
-local utils = require(NeuronPath .. ".Utils")
-local crypt = require(NeuronPath .. ".Crypt")
+local utils = require(IrisPath .. ".Utils")
+local crypt = require(IrisPath .. ".Crypt")
 
-local Neuron = {}
-Neuron.__index = Neuron
+local Iris = {}
+Iris.__index = Iris
 
-function Neuron.new(name)
+function Iris.new(name)
     -- create dir if not exist --
     local slotDirectory = love.filesystem.getInfo("slots")
     if not slotDirectory then
         love.filesystem.createDirectory("slots")
     end
-    local self = setmetatable({}, Neuron)
+    local self = setmetatable({}, Iris) -- new class --
     self.save = {}
     self.name = name or love.filesystem.getIdentity():gsub("[%s%-%/]", "_")
     -- interface --
@@ -21,7 +21,7 @@ function Neuron.new(name)
     return self
 end
 
-function Neuron:initialize()
+function Iris:initialize()
     -- check if slot exist, if exist load it, else create then load --
     local hashStr = love._version_major == 12 and love.data.hash("string", "sha1", self.name) or love.data.hash("sha1", self.name)
     local slotHashedName = love.data.encode("string", "hex", hashStr)
@@ -93,7 +93,7 @@ function Neuron:initialize()
     end
 end
 
-function Neuron:saveSlot()
+function Iris:saveSlot()
     -- check if slot exist, if exist load it, else create then load --
     local hashStr = love._version_major == 12 and love.data.hash("string", "sha1", self.name) or love.data.hash("sha1", self.name)
     local slotHashedName = love.data.encode("string", "hex", hashStr)
@@ -117,7 +117,7 @@ function Neuron:saveSlot()
     end
 end
 
-function Neuron:removeSlot()
+function Iris:removeSlot()
     local hashStr = love._version_major == 12 and love.data.hash("string", "sha1", self.name) or love.data.hash("sha1", self.name)
     local slotHashedName = love.data.encode("string", "hex", hashStr)
     local slotFile = love.filesystem.getInfo("slots/" .. slotHashedName .. ".neu")
@@ -127,4 +127,4 @@ function Neuron:removeSlot()
     end
 end
 
-return Neuron
+return Iris
