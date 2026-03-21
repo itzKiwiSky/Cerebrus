@@ -120,7 +120,7 @@ function AssetManager.onComplete()
 
 end
 
-function AssetManager.getAsset(kind, key)
+function AssetManager.getAsset(key, kind, ...)
 
 end
 
