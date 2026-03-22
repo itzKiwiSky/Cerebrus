@@ -3,6 +3,7 @@ local AssetManager = {}
 
 AssetManager.mods = {}
 AssetManager.targetState = nil
+AssetManager.defaultLoadState = nil
 
 ---@enum AssetType
 AssetManager.AssetType = {
@@ -49,7 +50,9 @@ function LoadingState:enter()
         gamestate.switch(assetManager.targetState)
     end, function(k, h, k)
         if FEATURE_FLAGS.debug then
-            io.printf(string.format("{bgBrightMagenta}{brightCyan}{bold}[LOVE]{reset}{brightWhite} : File loaded with {brightGreen}sucess{reset} | {bold}{underline}{brightYellow}%s{reset}", k))
+            io.printf(string.format(
+                "{bgBrightMagenta}{brightCyan}{bold}[LOVE]{reset}{brightWhite} : File loaded with {brightGreen}sucess{reset} | {bold}{underline}{brightYellow}%s{reset}",
+                k))
         end
     end)
 end
@@ -113,7 +116,11 @@ function AssetManager.init(def)
     love.filesystem.createDirectory("mods")
 
     def(AssetManager)
-    gamestate.switch(LoadingState)
+    if AssetManager.defaultLoadState == nil then
+        gamestate.switch(LoadingState)
+    else
+        gamestate.switch(AssetManager.defaultLoadState)
+    end
 end
 
 function AssetManager.onComplete()
